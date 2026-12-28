@@ -4,9 +4,23 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Cloyd Francis Jalmasco — Full-Stack Developer and IT Team Lead at Manila Broadcasting Company. Laravel/PHP and MySQL platforms, REST API design and integration, queued background processing, n8n automation, and the Proxmox, Apache, DNS and firewall infrastructure underneath.">
-    <meta name="theme-color" content="#0b0b0d" media="(prefers-color-scheme: dark)">
-    <meta name="theme-color" content="#fbfaf8" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" id="themeColor" content="#0b0b0d">
     <title>Cloyd Jalmasco — Developer Portfolio</title>
+
+    <link rel="canonical" href="https://portfolio-delta-rosy-42.vercel.app/">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://portfolio-delta-rosy-42.vercel.app/">
+    <meta property="og:site_name" content="Cloyd Jalmasco">
+    <meta property="og:title" content="Cloyd Jalmasco — Full-Stack Developer">
+    <meta property="og:description" content="Full-stack developer and IT team lead building the internal platforms a national broadcast network runs on.">
+    <meta property="og:image" content="https://portfolio-delta-rosy-42.vercel.app/images/social-card.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Cloyd Jalmasco, Full-Stack Developer">
+    <meta name="twitter:card" content="summary_large_image">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -23,6 +37,7 @@
             try {
                 var saved = localStorage.getItem('theme');
                 if (saved === 'light' || saved === 'dark') root.dataset.theme = saved;
+                if (saved === 'light') document.getElementById('themeColor').content = '#fbfaf8';
             } catch (e) {}
         })();
     </script>
@@ -67,9 +82,9 @@
             --line-strong: rgba(16, 16, 20, 0.2);
             --ink:         #16161a;
             --ink-2:       #56565c;
-            --ink-3:       #74747a;
+            --ink-3:       #66666c;
             --accent:      #9a6410;
-            --accent-fill: #b47a1c;
+            --accent-fill: #9a6410;
             --accent-ink:  #ffffff;
             --accent-soft: rgba(180, 122, 28, 0.1);
             --accent-line: rgba(180, 122, 28, 0.3);
@@ -561,23 +576,6 @@
             color: var(--ink);
         }
 
-        .tally {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            border: 1px solid var(--line);
-            border-radius: var(--radius);
-            margin-top: clamp(44px, 6vw, 64px);
-            overflow: hidden;
-            background: var(--surface);
-        }
-        .tally > div {
-            padding: 28px 22px;
-            border-right: 1px solid var(--line);
-            transition: background-color .25s var(--ease);
-        }
-        .tally > div:last-child { border-right: 0; }
-        .tally > div:hover { background: var(--surface-2); }
-
         /* ══ Experience ══════════════════════════════════════════════════ */
         .track { display: grid; gap: 2px; }
 
@@ -781,20 +779,32 @@
 
         .gallery__dots {
             position: absolute;
-            left: 12px; bottom: 13px;
+            left: 12px; bottom: 12px;
             display: flex;
-            gap: 5px;
+            border-radius: 99px;
+            border: 1px solid var(--line);
+            background: color-mix(in srgb, var(--bg) 78%, transparent);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
         }
+        /* The button is a 24px target; the visible dot is drawn inside it. */
         .gallery__dot {
-            width: 6px; height: 6px;
+            display: grid;
+            place-items: center;
+            width: 24px; height: 24px;
             padding: 0;
             border: 0;
-            border-radius: 50%;
-            background: var(--line-strong);
+            background: none;
             cursor: pointer;
-            transition: all .25s var(--ease);
         }
-        .gallery__dot[aria-current="true"] { background: var(--accent-fill); width: 16px; border-radius: 99px; }
+        .gallery__dot::before {
+            content: '';
+            width: 6px; height: 6px;
+            border-radius: 99px;
+            background: var(--ink-3);
+            transition: width .25s var(--ease), background-color .25s var(--ease);
+        }
+        .gallery__dot[aria-current="true"]::before { background: var(--accent-fill); width: 16px; }
 
         /* Icon cover for image-less projects */
         .cover {
@@ -849,6 +859,11 @@
             line-height: 1.75;
             color: var(--ink-2);
             margin-bottom: 20px;
+        }
+        .card__note {
+            margin: -8px 0 20px;
+            font: 400 0.73rem var(--font-mono);
+            color: var(--ink-3);
         }
         .card__desc code {
             font-family: var(--font-mono);
@@ -1031,9 +1046,6 @@
             .nav, .brand__role { display: none; }
             .nav-toggle { display: grid; }
             .hero__stats { grid-template-columns: repeat(3, auto); gap: 24px; }
-            .tally { grid-template-columns: repeat(2, 1fr); }
-            .tally > div:nth-child(2) { border-right: 0; }
-            .tally > div:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
             .post, .stack__row { grid-template-columns: 1fr; gap: 14px; }
             .contact__inner { grid-template-columns: 1fr; align-items: start; }
             .post__when { padding-top: 0; }
@@ -1154,8 +1166,8 @@
 
                 <div class="hero__stats">
                     <div>
-                        <span class="stat__num">8+</span>
-                        <span class="stat__label">Projects shipped</span>
+                        <span class="stat__num">15</span>
+                        <span class="stat__label">Projects</span>
                     </div>
                     <div>
                         <span class="stat__num">40+</span>
@@ -1255,25 +1267,6 @@
                         I own the infrastructure underneath it too: Proxmox virtual machines, Apache and TLS, DNS and public-IP
                         mapping, and Sophos firewall policy. Before MBC I shipped native Android apps in Java and Kotlin.
                     </p>
-                </div>
-            </div>
-
-            <div class="tally reveal">
-                <div>
-                    <span class="stat__num">8+</span>
-                    <span class="stat__label">Projects shipped</span>
-                </div>
-                <div>
-                    <span class="stat__num">3+</span>
-                    <span class="stat__label">Years experience</span>
-                </div>
-                <div>
-                    <span class="stat__num">40+</span>
-                    <span class="stat__label">Technologies</span>
-                </div>
-                <div>
-                    <span class="stat__num">∞</span>
-                    <span class="stat__label">Drive to learn</span>
                 </div>
             </div>
         </div>
@@ -1398,6 +1391,7 @@
                         <p class="card__kicker">Web Platform · Laravel · MBC</p>
                         <h3 class="card__title">MMG Talent Database</h3>
                         <p class="card__desc">Radio talent records across a Network → Station → Talent hierarchy, with station-scoped access enforced at the query layer, scheduled email and SMS freshness reminders, audit logging with restore, Excel import/export, and social analytics collected from six platforms over OAuth.</p>
+                        <p class="card__note">Sample data shown in screenshots.</p>
                         <div class="tags">
                             <span class="tag">Laravel</span>
                             <span class="tag">MySQL</span>
@@ -1435,9 +1429,9 @@
                 <article class="card reveal" data-cat="mbc">
                     <div class="gallery" data-gallery>
                         <div class="gallery__track" tabindex="0" role="group" aria-label="Newsroom CMS screenshots">
-                            <img src="images/News .jpg" alt="News Network Home" loading="lazy" decoding="async">
-                            <img src="images/news 1.jpg" alt="News Network Article" loading="lazy" decoding="async">
-                            <img src="images/News 2.jpg" alt="News Network Page 3" loading="lazy" decoding="async">
+                            <img src="images/News .jpg" alt="Newsroom CMS article list with article, user and category counts" loading="lazy" decoding="async">
+                            <img src="images/news 1.jpg" alt="Newsroom CMS edited-articles section, empty state with a create button" loading="lazy" decoding="async">
+                            <img src="images/News 2.jpg" alt="Newsroom CMS change-password dialog" loading="lazy" decoding="async">
                         </div>
                     </div>
                     <div class="card__body">
@@ -1459,9 +1453,9 @@
                 <article class="card reveal" data-cat="mbc">
                     <div class="gallery" data-gallery>
                         <div class="gallery__track" tabindex="0" role="group" aria-label="Station monitoring map screenshots">
-                            <img src="images/Mapping.jpg" alt="Mapbox Overview" loading="lazy" decoding="async">
-                            <img src="images/Mapping 1.jpg" alt="Mapbox Pins" loading="lazy" decoding="async">
-                            <img src="images/Mapping 2.jpg" alt="Mapbox Station Info" loading="lazy" decoding="async">
+                            <img src="images/Mapping.jpg" alt="Station monitoring home screen with live radio player" loading="lazy" decoding="async">
+                            <img src="images/Mapping 1.jpg" alt="Live radio page listing Yes FM stations by city" loading="lazy" decoding="async">
+                            <img src="images/Mapping 2.jpg" alt="Philippine map with clustered station pins" loading="lazy" decoding="async">
                         </div>
                     </div>
                     <div class="card__body">
@@ -1590,9 +1584,9 @@
                 <article class="card reveal" data-cat="client">
                     <div class="gallery" data-gallery>
                         <div class="gallery__track" tabindex="0" role="group" aria-label="UP Marine Science Institute Library screenshots">
-                            <img src="images/UP.jpg" alt="UP MSI Library Homepage" loading="lazy" decoding="async">
-                            <img src="images/up 1.jpg" alt="UP MSI Library Screen 2" loading="lazy" decoding="async">
-                            <img src="images/UP 2.jpg" alt="UP MSI Library Screen 3" loading="lazy" decoding="async">
+                            <img src="images/UP.jpg" alt="UP MSI Library homepage with welcome banner and opening hours" loading="lazy" decoding="async">
+                            <img src="images/up 1.jpg" alt="UP MSI Library About Us page" loading="lazy" decoding="async">
+                            <img src="images/UP 2.jpg" alt="UP MSI Library research tools page linking Google Scholar, Scopus and other databases" loading="lazy" decoding="async">
                         </div>
                     </div>
                     <div class="card__body">
@@ -1611,7 +1605,7 @@
                 <article class="card reveal" data-cat="apps">
                     <div class="gallery" data-gallery>
                         <div class="gallery__track" tabindex="0" role="group" aria-label="AI Audio Transcriber screenshot">
-                            <img src="images/Transcriber.jpg" alt="AI Audio Transcriber Interface" loading="lazy" decoding="async">
+                            <img src="images/Transcriber.jpg" alt="AI Audio Transcriber upload form with language and processing mode options" loading="lazy" decoding="async">
                         </div>
                     </div>
                     <div class="card__body">
@@ -1631,12 +1625,12 @@
                 <article class="card reveal" data-cat="apps">
                     <div class="gallery" data-gallery>
                         <div class="gallery__track" tabindex="0" role="group" aria-label="VitalzEdge app screenshots">
-                            <img src="images/Vital Edge.jpg" alt="VitalzEdge Home" loading="lazy" decoding="async">
-                            <img src="images/Vital Edge 1.jpg" alt="VitalzEdge Screen 2" loading="lazy" decoding="async">
-                            <img src="images/Vital Edge 2.jpg" alt="VitalzEdge Screen 3" loading="lazy" decoding="async">
-                            <img src="images/Vital Edge 3.jpg" alt="VitalzEdge Screen 4" loading="lazy" decoding="async">
-                            <img src="images/Vital Edge 4.jpg" alt="VitalzEdge Screen 5" loading="lazy" decoding="async">
-                            <img src="images/Vital Edge 5.jpg" alt="VitalzEdge Screen 6" loading="lazy" decoding="async">
+                            <img src="images/Vital Edge.jpg" alt="VitalzEdge splash screen with an illustrated food pyramid" loading="lazy" decoding="async">
+                            <img src="images/Vital Edge 1.jpg" alt="VitalzEdge Go Foods card about energy-giving foods" loading="lazy" decoding="async">
+                            <img src="images/Vital Edge 2.jpg" alt="VitalzEdge Grow Foods card about protein-rich foods" loading="lazy" decoding="async">
+                            <img src="images/Vital Edge 3.jpg" alt="VitalzEdge Glow Foods card about vitamin-rich foods" loading="lazy" decoding="async">
+                            <img src="images/Vital Edge 4.jpg" alt="VitalzEdge Quiz Game card" loading="lazy" decoding="async">
+                            <img src="images/Vital Edge 5.jpg" alt="VitalzEdge Go foods list: bread, rice and whole grain" loading="lazy" decoding="async">
                         </div>
                     </div>
                     <div class="card__body">
@@ -1656,11 +1650,11 @@
                 <article class="card reveal" data-cat="apps">
                     <div class="gallery" data-gallery>
                         <div class="gallery__track" tabindex="0" role="group" aria-label="Suncity Schizopelma app screenshots">
-                            <img src="images/Schizo .jpg" alt="Schizopelma Home" loading="lazy" decoding="async">
-                            <img src="images/Schizo 1.jpg" alt="Schizopelma Screen 2" loading="lazy" decoding="async">
-                            <img src="images/Schizo 2.jpg" alt="Schizopelma Screen 3" loading="lazy" decoding="async">
-                            <img src="images/Schizo 3.jpg" alt="Schizopelma Screen 4" loading="lazy" decoding="async">
-                            <img src="images/Schizo 4.jpg" alt="Schizopelma Screen 5" loading="lazy" decoding="async">
+                            <img src="images/Schizo .jpg" alt="Schizopelma splash screen with a labelled tarantula diagram" loading="lazy" decoding="async">
+                            <img src="images/Schizo 1.jpg" alt="Schizopelma library with care guidelines and tarantula behaviours" loading="lazy" decoding="async">
+                            <img src="images/Schizo 2.jpg" alt="Schizopelma library with enclosure guide and Arachno Jump mini game" loading="lazy" decoding="async">
+                            <img src="images/Schizo 3.jpg" alt="Schizopelma guide to fossorial, arboreal and terrestrial tarantulas" loading="lazy" decoding="async">
+                            <img src="images/Schizo 4.jpg" alt="Schizopelma care guide covering housing and feeding" loading="lazy" decoding="async">
                         </div>
                     </div>
                     <div class="card__body">
@@ -1863,13 +1857,14 @@
         var toggle = document.getElementById('themeToggle');
 
         function currentTheme() {
-            return root.dataset.theme ||
-                (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+            // The stylesheet is dark unless data-theme says otherwise.
+            return root.dataset.theme || 'dark';
         }
 
         toggle.addEventListener('click', function () {
             var next = currentTheme() === 'dark' ? 'light' : 'dark';
             root.dataset.theme = next;
+            document.getElementById('themeColor').content = next === 'light' ? '#fbfaf8' : '#0b0b0d';
             try { localStorage.setItem('theme', next); } catch (e) {}
         });
 
